@@ -1,33 +1,33 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Lightbulb, Code2, Rocket, BookOpen } from "lucide-react";
+import { Lightbulb, Code2, Rocket, GraduationCap } from "lucide-react";
 
 const traits = [
   {
     icon: Code2,
     title: "Builder Mindset",
-    desc: "I believe in learning by building — every project is a chance to go deeper.",
+    desc: "I turn ideas into clean, scalable full-stack applications.",
   },
   {
     icon: Lightbulb,
-    title: "Curious & Driven",
-    desc: "Always exploring new technologies, from TypeScript to Java for Android.",
+    title: "AI Curiosity",
+    desc: "Building practical experience in ML, computer vision, and generative AI.",
   },
   {
     icon: Rocket,
-    title: "Shipping Things",
-    desc: "From fun Vanilla JS games to deployed full-stack quiz apps — I ship.",
+    title: "Full-Stack Focus",
+    desc: "Working across React, Node.js, APIs, databases, and authentication.",
   },
   {
-    icon: BookOpen,
-    title: "6th Semester BSSE",
-    desc: "Combining academic foundations with real-world project experience.",
+    icon: GraduationCap,
+    title: "7th Semester BSSE",
+    desc: "CGPA 3.93 / 4.00 at Emerson University, Multan.",
   },
 ];
 
 export function About() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: false, margin: "-100px" });
 
   return (
     <section id="about" className="py-24 md:py-32">
@@ -35,7 +35,7 @@ export function About() {
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.7 }}
         >
           <div className="text-center mb-16">
@@ -46,15 +46,10 @@ export function About() {
           <div className="grid md:grid-cols-2 gap-16 items-center max-w-5xl mx-auto">
             <div>
               <p className="text-lg leading-relaxed text-muted-foreground mb-6">
-                Frontend-focused developer currently in my{" "}
-                <span className="text-primary font-semibold">6th semester of BSSE</span>,
-                passionate about building clean, responsive web interfaces.
+                I am a <span className="text-primary font-semibold">Software Engineering student</span> and MERN Stack Developer passionate about building scalable web applications and intelligent solutions.
               </p>
               <p className="text-lg leading-relaxed text-muted-foreground mb-6">
-                I enjoy turning ideas into working projects from fun games with Vanilla JS
-                to full-stack quiz apps with React. Actively expanding into{" "}
-                <span className="text-accent font-semibold">TypeScript</span>, and currently
-                exploring Java for Android development.
+                I work with MongoDB, Express.js, React, and Node.js, with hands-on experience in <span className="text-accent font-semibold">Machine Learning, Computer Vision, and AI-integrated applications.</span>
               </p>
               <p className="text-lg leading-relaxed text-muted-foreground">
                 I believe in{" "}
@@ -68,7 +63,7 @@ export function About() {
                 <motion.div
                   key={trait.title}
                   initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                   transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
                   className="group p-5 rounded-2xl bg-card border border-card-border hover:border-primary/40 hover:bg-primary/5 transition-all duration-300"
                   data-testid={`card-trait-${i}`}

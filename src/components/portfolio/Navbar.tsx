@@ -19,9 +19,8 @@ export function Navbar() {
   useEffect(() => {
     // Check initial theme
     const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    
-    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+
+    if (savedTheme !== "light") {
       setIsDark(true);
       document.documentElement.classList.add("dark");
     } else {
@@ -46,8 +45,8 @@ export function Navbar() {
     { name: "About", href: "#about" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
-    { name: "Open Source", href: "#opensource" },
-    { name: "Education", href: "#education" },
+    { name: "Experience", href: "#experience" },
+    { name: "Certifications", href: "#certifications" },
     { name: "Contact", href: "#contact" },
   ];
 

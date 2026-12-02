@@ -4,15 +4,15 @@ import {
   useMotionValue,
   useSpring,
   AnimatePresence,
+  useInView,
 } from "framer-motion";
 import { Github, Mail, ArrowDown, Zap } from "lucide-react";
 
 const ROLES = [
-  "Frontend Developer",
-  "React Engineer",
-  "UI Craftsperson",
-  "TypeScript Dev",
-  "Web Builder",
+  "MERN Stack Developer",
+  "Machine Learning Engineer",
+  "Deep Learning Enthusiast",
+  "Software Engineering Student",
 ];
 
 const CHARS =
@@ -130,22 +130,22 @@ function CursorGlow() {
 
 function MarqueeTicker() {
   const items = [
-    "React JS",
+    "MERN Stack",
+    "React.js",
     "TypeScript",
-    "Tailwind CSS",
-    "Frontend Dev",
+    "Node.js",
+    "MongoDB",
+    "Python",
+    "Machine Learning",
     "Open to Work",
-    "JavaScript",
-    "Responsive UI",
-    "Clean Code",
-    "React JS",
+    "MERN Stack",
+    "React.js",
     "TypeScript",
-    "Tailwind CSS",
-    "Frontend Dev",
+    "Node.js",
+    "MongoDB",
+    "Python",
+    "Machine Learning",
     "Open to Work",
-    "JavaScript",
-    "Responsive UI",
-    "Clean Code",
   ];
 
   return (
@@ -184,6 +184,8 @@ const letterVariants = {
 };
 
 export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const heroInView = useInView(heroRef, { once: false, margin: "-10% 0px -10% 0px" });
   const [roleIndex, setRoleIndex] = useState(0);
   const [scrambleTrigger, setScrambleTrigger] = useState(true);
   const scrambled = useScramble("FARHEEN LARAIB", scrambleTrigger);
@@ -203,7 +205,8 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20 pb-0"
+      ref={heroRef}
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-28 md:pt-32 pb-0"
     >
       <CursorGlow />
 
@@ -275,7 +278,7 @@ export function Hero() {
 
         {/* Main name with flip-in per letter */}
         <div
-          className="overflow-hidden mb-2 cursor-crosshair select-none"
+          className="relative overflow-hidden mb-2 cursor-crosshair select-none"
           onMouseEnter={handleNameHover}
           title="hover for chaos"
         >
@@ -287,9 +290,9 @@ export function Hero() {
                 custom={i}
                 variants={letterVariants}
                 initial="hidden"
-                animate="visible"
-                className="inline-block text-[clamp(3.5rem,10vw,8rem)] font-black leading-none text-foreground"
-                style={{ perspective: "400px" }}
+                animate={heroInView ? "visible" : "hidden"}
+                className="inline-block text-[clamp(3.8rem,9.5vw,7.5rem)] font-black leading-[0.86] tracking-[-0.065em] text-foreground drop-shadow-[0_18px_45px_rgba(90,70,170,0.18)]"
+                style={{ perspective: "400px", textShadow: "0 12px 55px hsl(var(--primary) / 0.16)" }}
               >
                 {char}
               </motion.span>
@@ -303,8 +306,8 @@ export function Hero() {
                 custom={i + firstName.length}
                 variants={letterVariants}
                 initial="hidden"
-                animate="visible"
-                className="inline-block text-[clamp(3.5rem,10vw,8rem)] font-black leading-none bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent bg-[length:300%]"
+                animate={heroInView ? "visible" : "hidden"}
+                className="inline-block text-[clamp(3.8rem,9.5vw,7.5rem)] font-black leading-[0.86] tracking-[-0.065em] bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent bg-[length:300%] drop-shadow-[0_18px_45px_rgba(90,70,170,0.22)]"
                 style={{
                   perspective: "400px",
                   backgroundPosition: `${i * 20}% 50%`,
@@ -315,6 +318,13 @@ export function Hero() {
             ))}
           </div>
         </div>
+
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ delay: 1.1, duration: 0.8, ease: "easeOut" }}
+          className="mb-5 h-[3px] w-36 origin-center rounded-full bg-gradient-to-r from-transparent via-primary to-accent"
+        />
 
         {/* Scrambled name hint */}
         <motion.p
@@ -351,12 +361,9 @@ export function Hero() {
           transition={{ delay: 0.9, duration: 0.7 }}
           className="text-base md:text-lg text-muted-foreground max-w-lg mx-auto leading-relaxed mb-8"
         >
-          Turning ideas into{" "}
-          <span className="text-primary font-semibold">
-            beautiful interfaces
-          </span>{" "}
-          — from Vanilla JS games to full-stack React apps.{" "}
-          <span className="text-accent font-semibold">Always building.</span>
+          Building full-stack applications.{" "}
+          <span className="text-primary font-semibold">Exploring intelligent systems.</span>{" "}
+          Turning ideas into practical solutions.
         </motion.p>
 
         {/* CTA Buttons */}

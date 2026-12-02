@@ -9,7 +9,7 @@ export function Footer() {
             <span>Built with</span>
             <Heart className="w-3.5 h-3.5 text-accent fill-accent" />
             <span>
-              by Farheen Laraib &mdash; React, TypeScript, Tailwind CSS
+              by Farheen Laraib &mdash; MERN, Python, and AI
             </span>
           </div>
 

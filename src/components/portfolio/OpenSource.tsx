@@ -4,7 +4,7 @@ import { GitPullRequest, GitBranch, Users, Bug } from "lucide-react";
 
 export function OpenSource() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: false, margin: "-100px" });
 
   return (
     <section id="opensource" className="py-24 md:py-32 bg-muted/30">
@@ -12,7 +12,7 @@ export function OpenSource() {
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.7 }}
         >
           <div className="text-center mb-16">
@@ -27,7 +27,7 @@ export function OpenSource() {
           <div className="max-w-2xl mx-auto space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               className="rounded-2xl bg-card border border-primary/25 p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
               data-testid="card-opensource"
@@ -69,7 +69,7 @@ export function OpenSource() {
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="rounded-2xl bg-card border border-primary/25 p-8 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/10"
               data-testid="card-opensource"

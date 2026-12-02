@@ -1,79 +1,76 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 
-const projects = [
+interface Project {
+  number: string;
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  liveUrl?: string;
+  repoUrl?: string;
+  metric?: string;
+}
+
+const projects: Project[] = [
   {
-    title: "QuakeRescue AI",
-    description:
-      "Built an AI-powered earthquake rescue simulation featuring a 3D interactive city environment where intelligent pathfinding algorithms locate and rescue trapped survivors. Integrated React Three Fiber for immersive visualization with a Flask backend implementing BFS, Dijkstra, and A* algorithms for optimal rescue route planning.",
-    tags: [
-      "React 18",
-      "TypeScript",
-      "Tailwind CSS",
-      "Three.js",
-      "React Three Fiber",
-      "Python",
-      "Flask",
-      "BFS",
-      "Dijkstra",
-      "A*",
-    ],
-    repoUrl: "https://github.com/farheenayy33/QuakeRescue-AI",
-    featured: true,
+    number: "01",
+    title: "Expense Tracker",
+    category: "MERN Stack",
+    description: "Full-stack expense management with secure authentication, transaction tracking, balance calculations, and an interactive dashboard.",
+    tags: ["MongoDB", "Express", "React", "Node.js"],
+    liveUrl: "https://expense-tracker-eight-fawn-49.vercel.app/",
+    repoUrl: "https://github.com/farheenayy33/Expense-Tracker-MERN",
   },
   {
-    title: "TailAdmin Dashboard",
-    description:
-      "Cloned and deeply customized TailAdmin with a pink/lavender theme, personal branding, and a Settings page featuring Bond Alerts management (Add/Edit/Delete) persisted in localStorage. Fully responsive admin dashboard with charts, tables, sidebar navigation, and dark/light mode toggle — deployed on Vercel.",
-    tags: ["React 18", "TypeScript", "Tailwind CSS", "Vite"],
-    liveUrl: "https://tail-adminboard-react-ts.vercel.app",
-    repoUrl: "https://github.com/farheenayy33/TailAdminboard-react-ts",
-    featured: true,
+    number: "02",
+    title: "Lumina AI Chatbot",
+    category: "AI Integration",
+    description: "AI-powered chatbot with multiple conversations, persistent history, search, automatic titles, and dark/light mode.",
+    tags: ["React", "Vite", "Gemini API", "Cohere API"],
+    liveUrl: "https://lumina-ai-chatbot-reactjs.netlify.app/",
+    repoUrl: "https://github.com/farheenayy33/Lumina-AI-Chatbot",
   },
   {
+    number: "03",
     title: "Savora Bistro",
-    description:
-      "A fully responsive restaurant website with a polished menu showcase, about section, and contact details. Features smooth scroll, hover animations, and a mobile-friendly layout built with CSS Flexbox and Grid. Live and deployed on Vercel.",
-    tags: ["HTML", "CSS", "JavaScript", "Responsive Design"],
-    liveUrl: "https://savorabistrocom.vercel.app",
+    category: "Frontend Development",
+    description: "Responsive restaurant application with categorized menus, table reservations, persistent cart, and an admin dashboard.",
+    tags: ["React", "JavaScript", "Tailwind CSS", "Context API"],
+    liveUrl: "https://savorabistrocom.vercel.app/",
     repoUrl: "https://github.com/farheenayy33/Savora-Bistro-Resturant",
-    featured: true,
   },
   {
-    title: "Islamic Quiz App",
-    description:
-      "Full-stack quiz application with dynamic question rendering, score tracking, and result feedback. Questions fetched via API with React hooks (useState, useEffect) managing quiz state. Clean, accessible UI with category-based quiz flow.",
-    tags: ["React", "JavaScript", "REST API", "Full Stack"],
-    liveUrl: null,
-    repoUrl: "https://github.com/farheenayy33",
-    featured: false,
+    number: "04",
+    title: "Ford Car Price Prediction",
+    category: "Machine Learning",
+    description: "End-to-end regression pipeline covering cleaning, EDA, outlier detection, feature engineering, encoding, scaling, and Linear Regression.",
+    tags: ["Python", "Pandas", "NumPy", "Scikit-learn"],
+    repoUrl: "https://github.com/farheenayy33/Ford_car_price_prediction_Linear_Regression",
+    metric: "R² 0.847 · MAE 1368 · RMSE 1847",
   },
   {
-    title: "CRUD Operations App",
-    description:
-      "Data management app integrated with a REST API for full Create, Read, Update, Delete operations. Built with fetch/axios for API calls, real-time state updates, form validation, loading states, and error handling.",
-    tags: ["React", "REST API", "JavaScript"],
-    liveUrl: "https://crud-react-project-ten.vercel.app/",
-    repoUrl: "https://github.com/farheenayy33/CRUD-React-Project",
-    featured: false,
+    number: "05",
+    title: "Face Age Detector",
+    category: "Computer Vision",
+    description: "Face age estimation application using pretrained Caffe models and OpenCV DNN, with an interactive Gradio interface.",
+    tags: ["Python", "OpenCV DNN", "Caffe", "Gradio"],
+    repoUrl: "https://github.com/farheenayy33/SoftSuite-Task-Face-age-detector",
   },
   {
-    title: "Music Player",
-    description:
-      "Developed a responsive music player with playlist management, playback controls (play, pause, next, previous), progress tracking, volume control, and dynamic state management using Redux Toolkit.",
-    tags: ["React 18", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Vite"],
-    liveUrl: "https://musicplayer2006.netlify.app/",
-    repoUrl: "https://github.com/farheenayy33/CodeA1pha_Music_P1ayer",
-    featured: true,
+    number: "06",
+    title: "QuakeRescue AI",
+    category: "AI Algorithms",
+    description: "Interactive earthquake rescue simulation featuring city damage, survivor placement, autonomous rescue navigation, and A* pathfinding.",
+    tags: ["React", "Tailwind CSS", "Python", "BFS", "Dijkstra", "A*"],
+    repoUrl: "https://github.com/farheenayy33/QuakeRescue-AI",
   },
-
 ];
 
 export function Projects() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: false, margin: "-80px" });
 
   return (
     <section id="projects" className="py-24 md:py-32">
@@ -81,14 +78,14 @@ export function Projects() {
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.7 }}
         >
           <div className="text-center mb-16">
             <span className="text-sm font-semibold text-primary tracking-widest uppercase">Portfolio</span>
             <h2 className="text-4xl md:text-5xl font-black mt-2 text-foreground">Projects</h2>
             <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-              Things built here: from dashboard UIs to Vanilla JS games
+              MERN applications, AI integrations, machine learning, and computer vision projects.
             </p>
           </div>
 
@@ -97,36 +94,22 @@ export function Projects() {
               <motion.div
                 key={project.title}
                 initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
+                animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className={`group relative flex flex-col rounded-2xl bg-card border transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 overflow-hidden ${
-                  project.featured
-                    ? "border-primary/30 hover:border-primary/60"
-                    : "border-card-border hover:border-primary/30"
-                }`}
+                className="group relative flex flex-col rounded-2xl bg-card border border-card-border transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 hover:-translate-y-1 overflow-hidden"
                 data-testid={`card-project-${i}`}
               >
-                {project.featured && (
-                  <div className="absolute top-4 right-4">
-                    <Badge className="bg-primary/15 text-primary border-primary/25 text-xs font-semibold">
-                      Featured
-                    </Badge>
-                  </div>
-                )}
-
                 <div className="p-6 flex flex-col flex-1">
-                  <div
-                    className={`w-10 h-10 rounded-xl mb-5 flex items-center justify-center text-lg font-black text-primary-foreground ${
-                      project.featured
-                        ? "bg-gradient-to-br from-primary to-accent"
-                        : "bg-gradient-to-br from-primary/70 to-accent/70"
-                    }`}
-                  >
-                    {project.title.charAt(0)}
-                  </div>
-
-                  <h3 className="text-lg font-bold text-foreground mb-3 pr-8">{project.title}</h3>
+                  <span className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                    {project.number} / {project.category}
+                  </span>
+                  <h3 className="text-xl font-bold text-foreground mb-3">{project.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed flex-1">{project.description}</p>
+                  {project.metric && (
+                    <p className="mt-4 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-xs font-semibold text-primary">
+                      {project.metric}
+                    </p>
+                  )}
 
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
