@@ -28,7 +28,9 @@ export function Contact() {
           <div className="max-w-xl mx-auto">
             <div className="grid gap-4">
               <motion.a
-                href="mailto:farheenayy33@gmail.com"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=farheenayy33%40gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
@@ -112,7 +114,13 @@ export function Contact() {
                 className="rounded-full font-semibold px-10 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all duration-300 hover:scale-105"
                 data-testid="btn-send-email"
               >
-                <a href="mailto:farheenayy33@gmail.com">Say Hello</a>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=farheenayy33%40gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Say Hello
+                </a>
               </Button>
             </motion.div>
           </div>

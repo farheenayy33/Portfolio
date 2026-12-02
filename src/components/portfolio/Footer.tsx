@@ -24,7 +24,9 @@ export function Footer() {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="mailto:farheenayy33@gmail.com"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=farheenayy33%40gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted-foreground hover:text-accent transition-colors duration-200"
               data-testid="footer-link-email"
             >

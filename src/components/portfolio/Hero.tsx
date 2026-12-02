@@ -425,7 +425,9 @@ export function Hero() {
           </motion.a>
           <span className="h-4 w-px bg-border" />
           <motion.a
-            href="mailto:farheenayy33@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=farheenayy33%40gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ y: -3, scale: 1.1 }}
             className="flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-accent transition-colors"
             data-testid="link-email"
